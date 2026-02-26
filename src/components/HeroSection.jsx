@@ -48,21 +48,32 @@ export default function HeroSection() {
         "-=0.4"
       );
 
+      // Car fades in after stats
+      loadTl.fromTo(
+        carRef.current,
+        { opacity: 0, y: 18 },
+        { opacity: 1, y: 0, duration: 0.75, ease: 'power2.out' },
+        '-=0.3'
+      );
+
       // Scroll hint fades in last
       loadTl.fromTo(
         scrollHintRef.current,
         { opacity: 0 },
         { opacity: 1, duration: 0.5 },
-        "-=0.15"
+        '-=0.15'
       );
 
       /*  2. Scroll-driven animation (ScrollTrigger)  */
-      // Hero is pinned for 100vh of scroll; car sweeps left  right.
+      // Hero is pinned for 100vh of scroll; car sweeps left → right.
+      // xPercent is relative to the element's own width, so -50 centers it
+      // at left:50%, then we offset by ±58 for the sweep range.
+      // No translateX on the wrapper → no conflict with GSAP's transform.
       gsap.fromTo(
         carRef.current,
-        { xPercent: -58 },
+        { xPercent: -50 - 58 },
         {
-          xPercent: 58,
+          xPercent: -50 + 58,
           ease: "power1.inOut",
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -75,6 +86,9 @@ export default function HeroSection() {
         }
       );
     }, sectionRef);
+
+    // Recalculate scroll positions after fonts/layout settle
+    ScrollTrigger.refresh();
 
     return () => ctx.revert();
   }, []);
@@ -128,15 +142,18 @@ export default function HeroSection() {
 
         <Headline ref={headlineRef} />
 
-        {/* Car — scroll-driven via carRef */}
+        {/* Car — scroll-driven via carRef.
+             Centered via left:50% only (no translateX) so GSAP's xPercent
+             has full ownership of the transform and -50 offset centers it. */}
         <div
           ref={carRef}
-          className="absolute left-1/2"
+          className="absolute"
           style={{
             bottom: "20%",
+            left: "50%",
             width: "clamp(340px, 72vw, 760px)",
-            transform: "translateX(-50%)",
             willChange: "transform",
+            opacity: 0,
           }}
           aria-hidden="true"
         >

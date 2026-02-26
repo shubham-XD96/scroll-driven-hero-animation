@@ -31,28 +31,32 @@ const Headline = forwardRef(function Headline(_, ref) {
         ))}
       </div>
 
-      {/* Row 2 — ITZ + FIZZ (larger column gap creates visible word spacing) */}
+      {/* Row 2 — ITZ + FIZZ
+           Each word is wrapped in its own flex group so letters of the
+           same word always stay together on narrow viewports. */}
       <div
         className="flex flex-wrap justify-center mt-2 md:mt-3"
-        style={{ gap: '0.55em', columnGap: 'clamp(1.8rem, 5vw, 4.5rem)' }}
+        style={{ gap: 'clamp(1.6rem, 5vw, 4.5rem)' }}
       >
-        {HEADLINE_WORDS.slice(1).map((word, wi) =>
-          word.split('').map((char, ci) => (
-            <span
-              key={`${wi}-${ci}`}
-              className="letter font-extralight leading-none"
-              style={{
-                fontSize: 'clamp(2rem, 5.5vw, 6rem)',
-                // FIZZ rendered in accent colour
-                color: wi === 1 ? 'rgba(150,124,255,0.95)' : '#ffffff',
-                letterSpacing: '0.04em',
-                display: 'inline-block',
-              }}
-            >
-              {char}
-            </span>
-          ))
-        )}
+        {HEADLINE_WORDS.slice(1).map((word, wi) => (
+          <div key={wi} className="flex" style={{ gap: '0.55em' }}>
+            {word.split('').map((char, ci) => (
+              <span
+                key={`${wi}-${ci}`}
+                className="letter font-extralight leading-none"
+                style={{
+                  fontSize: 'clamp(2rem, 5.5vw, 6rem)',
+                  // FIZZ rendered in accent colour
+                  color: wi === 1 ? 'rgba(150,124,255,0.95)' : '#ffffff',
+                  letterSpacing: '0.04em',
+                  display: 'inline-block',
+                }}
+              >
+                {char}
+              </span>
+            ))}
+          </div>
+        ))}
       </div>
 
       {/* Decorative rule */}
