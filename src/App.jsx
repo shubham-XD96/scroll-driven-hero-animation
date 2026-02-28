@@ -1,12 +1,11 @@
 import './App.css'
+import { ThemeProvider } from './context/ThemeContext'
 import HeroSection from './components/HeroSection'
 
-function App() {
+export default function App() {
   return (
-    <main style={{ background: '#080808', minHeight: '100vh' }}>
+    <ThemeProvider>
       <HeroSection />
-    </main>
+    </ThemeProvider>
   )
 }
-
-export default App

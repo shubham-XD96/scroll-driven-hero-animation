@@ -1,6 +1,26 @@
 const spokeAngles = [0, 60, 120, 180, 240, 300];
 
-export default function CarSVG() {
+/**
+ * CarSVG
+ * Wireframe-style car illustration. Accepts `isDark` to switch between
+ * light and dark palette so strokes remain visible on either background.
+ */
+export default function CarSVG({ isDark = true }) {
+  /* ── Colour tokens ─────────────────────────────────────── */
+  const bodyGradStart  = isDark ? '#ffffff' : '#1a1230';
+  const bodyFill       = isDark ? 'rgba(255,255,255,0.035)' : 'rgba(20,15,50,0.04)';
+  const cabinStroke    = isDark ? 'rgba(255,255,255,0.6)'   : 'rgba(20,15,50,0.55)';
+  const cabinFill      = isDark ? 'rgba(130,160,255,0.07)'  : 'rgba(100,80,200,0.07)';
+  const pillarStroke   = isDark ? 'rgba(255,255,255,0.35)'  : 'rgba(20,15,50,0.35)';
+  const doorStroke     = isDark ? 'rgba(255,255,255,0.25)'  : 'rgba(20,15,50,0.22)';
+  const bumperStroke   = isDark ? 'rgba(255,255,255,0.45)'  : 'rgba(20,15,50,0.4)';
+  const wheelFill      = isDark ? 'rgba(0,0,0,0.45)'        : 'rgba(18,12,48,0.88)';
+  const wheelStroke    = isDark ? 'white'                   : 'rgba(20,15,50,0.8)';
+  const wheelInner     = isDark ? 'rgba(255,255,255,0.3)'   : 'rgba(20,15,50,0.3)';
+  const wheelHub       = isDark ? 'white'                   : '#ffffff';
+  const wheelHubOp     = isDark ? 0.88                      : 1;
+  const spokeStroke    = isDark ? 'rgba(255,255,255,0.45)'  : 'rgba(255,255,255,0.55)';
+  const groundFill     = isDark ? 'rgba(255,255,255,0.04)'  : 'rgba(0,0,0,0.07)';
   return (
     <svg
       viewBox="0 0 820 210"
@@ -21,10 +41,10 @@ export default function CarSVG() {
 
         {/* Horizontal gradient so edges fade */}
         <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%"   stopColor="#ffffff" stopOpacity="0.55" />
-          <stop offset="30%"  stopColor="#ffffff" stopOpacity="1"    />
-          <stop offset="70%"  stopColor="#ffffff" stopOpacity="1"    />
-          <stop offset="100%" stopColor="#ffffff" stopOpacity="0.55" />
+          <stop offset="0%"   stopColor={bodyGradStart} stopOpacity="0.5" />
+          <stop offset="30%"  stopColor={bodyGradStart} stopOpacity="1"   />
+          <stop offset="70%"  stopColor={bodyGradStart} stopOpacity="1"   />
+          <stop offset="100%" stopColor={bodyGradStart} stopOpacity="0.5" />
         </linearGradient>
 
         {/* Accent colour gradient for FIZZ letters echo */}
@@ -36,7 +56,7 @@ export default function CarSVG() {
 
       {/* Ground shadow ellipse */}
       <ellipse cx="410" cy="200" rx="335" ry="7"
-        fill="rgba(255,255,255,0.04)" />
+        fill={groundFill} />
 
       {/* ── Car body ─────────────────────────────────────────── */}
       <path
@@ -52,7 +72,7 @@ export default function CarSVG() {
            L 729  160 Z"
         stroke="url(#bodyGrad)"
         strokeWidth="2.5"
-        fill="rgba(255,255,255,0.035)"
+        fill={bodyFill}
         filter="url(#glow)"
       />
 
@@ -65,19 +85,19 @@ export default function CarSVG() {
            Q 558  53  587  70
            L 615  104
            L 205  104 Z"
-        stroke="rgba(255,255,255,0.6)"
+        stroke={cabinStroke}
         strokeWidth="1.5"
-        fill="rgba(130,160,255,0.07)"
+        fill={cabinFill}
       />
       {/* Window centre pillar */}
       <line x1="405" y1="51" x2="405" y2="104"
-        stroke="rgba(255,255,255,0.35)" strokeWidth="1.5" />
+        stroke={pillarStroke} strokeWidth="1.5" />
 
       {/* ── Door panel lines ──────────────────────────────────── */}
       <line x1="315" y1="104" x2="304" y2="160"
-        stroke="rgba(255,255,255,0.25)" strokeWidth="1" />
+        stroke={doorStroke} strokeWidth="1" />
       <line x1="510" y1="104" x2="521" y2="160"
-        stroke="rgba(255,255,255,0.25)" strokeWidth="1" />
+        stroke={doorStroke} strokeWidth="1" />
 
       {/* ── Accent underline / side skirt ─────────────────────── */}
       <path d="M 88 157 L 728 157"
@@ -85,7 +105,7 @@ export default function CarSVG() {
 
       {/* ── Front bumper detail ───────────────────────────────── */}
       <path d="M 715 130 L 742 133 L 742 150 L 710 150"
-        stroke="rgba(255,255,255,0.45)" strokeWidth="1.5" fill="none" />
+        stroke={bumperStroke} strokeWidth="1.5" fill="none" />
       {/* Headlight main */}
       <rect x="730" y="128" width="24" height="8" rx="4"
         fill="white" opacity="0.95" filter="url(#glow)" />
@@ -95,7 +115,7 @@ export default function CarSVG() {
 
       {/* ── Rear bumper detail ────────────────────────────────── */}
       <path d="M 100 130 L 72 133 L 72 150 L 104 150"
-        stroke="rgba(255,255,255,0.45)" strokeWidth="1.5" fill="none" />
+        stroke={bumperStroke} strokeWidth="1.5" fill="none" />
       {/* Tail light */}
       <rect x="66" y="128" width="20" height="8" rx="4"
         fill="#ff3030" opacity="0.9" filter="url(#glow)" />
@@ -105,37 +125,37 @@ export default function CarSVG() {
 
       {/* ── Front wheel ──────────────────────────────────────── */}
       <circle cx="602" cy="168" r="44"
-        stroke="white" strokeWidth="2.5"
-        fill="rgba(0,0,0,0.45)" filter="url(#glow)" />
+        stroke={wheelStroke} strokeWidth="2.5"
+        fill={wheelFill} filter="url(#glow)" />
       <circle cx="602" cy="168" r="29"
-        stroke="rgba(255,255,255,0.3)" strokeWidth="1.5" fill="none" />
+        stroke={wheelInner} strokeWidth="1.5" fill="none" />
       <circle cx="602" cy="168" r="10"
-        fill="white" opacity="0.88" />
+        fill={wheelHub} opacity={wheelHubOp} />
       {spokeAngles.map((angle) => {
         const rad = (angle * Math.PI) / 180;
         return (
           <line key={`fs-${angle}`}
             x1={602 + 10 * Math.cos(rad)} y1={168 + 10 * Math.sin(rad)}
             x2={602 + 29 * Math.cos(rad)} y2={168 + 29 * Math.sin(rad)}
-            stroke="rgba(255,255,255,0.45)" strokeWidth="1.5" />
+            stroke={spokeStroke} strokeWidth="1.5" />
         );
       })}
 
       {/* ── Rear wheel ───────────────────────────────────────── */}
       <circle cx="212" cy="168" r="44"
-        stroke="white" strokeWidth="2.5"
-        fill="rgba(0,0,0,0.45)" filter="url(#glow)" />
+        stroke={wheelStroke} strokeWidth="2.5"
+        fill={wheelFill} filter="url(#glow)" />
       <circle cx="212" cy="168" r="29"
-        stroke="rgba(255,255,255,0.3)" strokeWidth="1.5" fill="none" />
+        stroke={wheelInner} strokeWidth="1.5" fill="none" />
       <circle cx="212" cy="168" r="10"
-        fill="white" opacity="0.88" />
+        fill={wheelHub} opacity={wheelHubOp} />
       {spokeAngles.map((angle) => {
         const rad = (angle * Math.PI) / 180;
         return (
           <line key={`rs-${angle}`}
             x1={212 + 10 * Math.cos(rad)} y1={168 + 10 * Math.sin(rad)}
             x2={212 + 29 * Math.cos(rad)} y2={168 + 29 * Math.sin(rad)}
-            stroke="rgba(255,255,255,0.45)" strokeWidth="1.5" />
+            stroke={spokeStroke} strokeWidth="1.5" />
         );
       })}
     </svg>

@@ -1,4 +1,5 @@
 import { forwardRef } from 'react';
+import { useTheme } from '../context/ThemeContext';
 
 // Headline words: W E L C O M E   I T Z   F I Z Z
 const HEADLINE_WORDS = ['WELCOME', 'ITZ', 'FIZZ'];
@@ -8,6 +9,15 @@ const HEADLINE_WORDS = ['WELCOME', 'ITZ', 'FIZZ'];
  * query `.letter` spans for GSAP stagger animation.
  */
 const Headline = forwardRef(function Headline(_, ref) {
+  const { isDark } = useTheme();
+
+  const primaryColor = isDark ? 'rgba(255,255,255,0.92)' : 'rgba(30,12,80,0.88)';
+  const itzColor     = isDark ? 'rgba(255,255,255,0.38)' : 'rgba(100,60,200,0.45)';
+  const accentColor  = isDark ? 'rgba(150,124,255,0.95)' : '#7c3aed';
+  const ruleColor    = isDark
+    ? 'linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent)'
+    : 'linear-gradient(90deg, transparent, rgba(124,58,237,0.35), transparent)';
+
   return (
     <div
       ref={ref}
@@ -21,9 +31,10 @@ const Headline = forwardRef(function Headline(_, ref) {
             className="letter font-extralight leading-none"
             style={{
               fontSize: 'clamp(2rem, 5.5vw, 6rem)',
-              color: '#ffffff',
+              color: primaryColor,
               letterSpacing: '0.04em',
               display: 'inline-block',
+              transition: 'color 0.4s ease',
             }}
           >
             {char}
@@ -46,10 +57,11 @@ const Headline = forwardRef(function Headline(_, ref) {
                 className="letter font-extralight leading-none"
                 style={{
                   fontSize: 'clamp(2rem, 5.5vw, 6rem)',
-                  // FIZZ rendered in accent colour
-                  color: wi === 1 ? 'rgba(150,124,255,0.95)' : '#ffffff',
+                  // FIZZ rendered in accent colour, ITZ in a faded primary
+                  color: wi === 1 ? accentColor : itzColor,
                   letterSpacing: '0.04em',
                   display: 'inline-block',
+                  transition: 'color 0.4s ease',
                 }}
               >
                 {char}
@@ -64,8 +76,7 @@ const Headline = forwardRef(function Headline(_, ref) {
         className="mt-5 h-px"
         style={{
           width: 'clamp(60px, 12vw, 120px)',
-          background:
-            'linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent)',
+          background: ruleColor,
         }}
       />
     </div>

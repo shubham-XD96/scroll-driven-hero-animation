@@ -1,5 +1,6 @@
 import { forwardRef, useRef, useEffect } from 'react';
 import { gsap } from 'gsap';
+import { useTheme } from '../context/ThemeContext';
 
 /**
  * ScrollHint — the "Scroll" label + pulsing gradient line at the
@@ -9,6 +10,12 @@ import { gsap } from 'gsap';
  */
 const ScrollHint = forwardRef(function ScrollHint(_, ref) {
   const lineRef = useRef(null);
+  const { isDark } = useTheme();
+
+  const textColor = isDark ? 'rgba(255,255,255,0.28)' : 'rgba(100,50,200,0.55)';
+  const lineGrad  = isDark
+    ? 'linear-gradient(to bottom, rgba(255,255,255,0.5), transparent)'
+    : 'linear-gradient(to bottom, rgba(124,58,237,0.7), rgba(192,132,252,0.2), transparent)';
 
   useEffect(() => {
     // Infinite scaleY pulse on the gradient line — self-contained, does not
@@ -43,7 +50,7 @@ const ScrollHint = forwardRef(function ScrollHint(_, ref) {
           fontSize: '0.58rem',
           letterSpacing: '0.3em',
           textTransform: 'uppercase',
-          color: 'rgba(255,255,255,0.28)',
+          color: textColor,
         }}
       >
         Scroll
@@ -55,7 +62,7 @@ const ScrollHint = forwardRef(function ScrollHint(_, ref) {
         className="w-px"
         style={{
           height: '36px',
-          background: 'linear-gradient(to bottom, rgba(255,255,255,0.5), transparent)',
+          background: lineGrad,
         }}
       />
     </div>

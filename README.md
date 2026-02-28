@@ -1,72 +1,163 @@
-Scroll-Driven Hero Section Animation — Project Brief
-Objective
-The goal of this assignment is to evaluate your understanding of frontend animations, scroll-based interactions, and smooth UI behavior using modern web technologies. You are required to recreate a hero section animation inspired by the given reference, focusing on motion quality, smoothness, and interaction logic.
+# Itzfizz Studio — Scroll-Driven Hero
 
-The final output should be a fully functional, responsive hero section that animates on page load and responds to scroll with a smooth, progress‑driven motion.
+A premium, fully animated hero section built with **React 19**, **GSAP 3**, and **Tailwind CSS v4**. Features a scroll-driven car animation, staggered entrance sequence, and a seamless dark / light theme toggle.
 
-Reference
-Live Demo: https://paraschaturvedi.github.io/car-scroll-animation
-Study the scroll‑based movement of the visual element (the car) and the overall premium feel of the animations.
+---
 
-Functional Requirements
-1. Hero Section Layout
-The hero section must occupy exactly the first screen (100vh), i.e., “above the fold”.
+## Preview
 
-Headline: Display a letter‑spaced headline exactly as:
-W E L C O M E I T Z F I Z Z
-(Spacing between letters and words should be clearly visible; feel free to use CSS letter-spacing and word-spacing.)
+| Dark Mode | Light Mode |
+|---|---|
+| Deep `#080808` background with white wireframe car | Violet-to-pink gradient background with dark navy car |
 
-Statistics: Below the headline, show at least three impact metrics (e.g., “95% – Customer Satisfaction”, “2.5x – Faster Delivery”, “100+ – Projects Delivered”). Each statistic must include a percentage (or number) and a short description.
+---
 
-The layout should be visually balanced and responsive (mobile, tablet, desktop). Use Tailwind CSS for styling.
+## Features
 
-2. Initial Load Animation
-On page load, the headline should appear with a smooth, premium animation — e.g., a gentle fade‑in combined with a slight vertical movement (staggered by word or letter is a plus).
+- **Scroll-driven animation** — the wireframe car sweeps across the viewport as the user scrolls, powered by GSAP `ScrollTrigger` with `scrub: 1.5` and a 100vh pin
+- **Staggered intro timeline** — headline letters fade + rise + skew in sequence, followed by stats cascade and car fade-in
+- **Dark / Light theme** — one-click toggle via React Context; all colours, gradients, and SVG strokes respond instantly with `0.4s` transitions
+- **Wireframe car SVG** — inline SVG with theme-aware colour tokens (body gradient, cabin, wheels, spokes, bumpers, lights)
+- **Frosted-glass navbar** — `backdrop-filter: blur(18px)`, sliding underline nav links, logo mark, and a CTA pill button
+- **Impact stats** — three animated metrics with staggered GSAP entrance
+- **Pulsing scroll hint** — infinite `scaleY` pulse on a gradient line, delayed to start after the intro timeline completes
+- **Fully responsive** — fluid type with `clamp()`, mobile hamburger menu, and word-wrap-safe headline layout
 
-Immediately after the headline, the three statistics should animate in one by one with a subtle delay between them.
+---
 
-All animations must feel fluid and not abrupt. Use GSAP for these intro animations.
+## Tech Stack
 
-3. Scroll‑Based Animation (Core Feature)
-The hero section must contain a main visual element (an image / illustration / object). You may choose any appropriate asset (e.g., a car, a product image, or an abstract shape) that suits the design.
+| Layer | Technology |
+|---|---|
+| Framework | React 19 |
+| Build Tool | Vite 7 |
+| Animation | GSAP 3 + ScrollTrigger |
+| Styling | Tailwind CSS v4 (via `@tailwindcss/vite`) |
+| State | React Context API |
 
-As the user scrolls down the page, this visual element should move smoothly based on the scroll progress. The movement can be a translation (horizontal, vertical, or both), a rotation, or a scale — as long as it is clearly tied to scroll.
+---
 
-The animation must be progress‑driven, not time‑based. For example:
+## Project Structure
 
-At scroll position 0 (top), the element starts at position A.
+```
+src/
+├── main.jsx                  # Entry point
+├── App.jsx                   # Root — wraps with ThemeProvider
+├── index.css                 # Global reset, Tailwind import, nav CSS classes
+│
+├── context/
+│   └── ThemeContext.jsx       # isDark state + toggleTheme, useTheme() hook
+│
+└── components/
+    ├── HeroSection.jsx        # Orchestrator — owns all refs + every GSAP animation
+    ├── Navbar.jsx             # Frosted-glass header, nav links, ThemeToggle, CTA
+    ├── Headline.jsx           # forwardRef — WELCOME / ITZ / FIZZ letter spans
+    ├── Stats.jsx              # Callback ref — 3 animated impact metrics
+    ├── CarSVG.jsx             # Pure SVG wireframe car, theme-aware colour tokens
+    ├── ScrollHint.jsx         # forwardRef — pulsing scroll indicator
+    └── ThemeToggle.jsx        # Pill button that calls toggleTheme()
+```
 
-At scroll position where the hero section leaves the viewport (or at a predefined end point), the element reaches position B.
+---
 
-The motion should be continuous and follow the scroll direction (forward/backward).
+## Getting Started
 
-Use GSAP ScrollTrigger (or a combination of ScrollTrigger and scroll(update) with interpolation) to link the animation to scroll progress.
+### Prerequisites
 
-Apply easing or interpolation so the motion feels natural — avoid linear movements unless they fit the design.
+- Node.js ≥ 18
+- npm ≥ 9
 
-4. Motion & Performance Guidelines
-All animations must be smooth and performant (target 60fps).
+### Install & Run
 
-Prefer transform properties (translate, scale, rotate) for moving elements — never animate top/left/width/height if avoidable.
+```bash
+# Clone or open the project folder
+cd Assignment-1
 
-Avoid heavy calculations or forced layout reflows inside scroll event handlers. Use GSAP’s ScrollTrigger which is optimised for performance.
+# Install dependencies
+npm install
 
-Ensure the experience remains smooth even on slower devices.
+# Start development server
+npm run dev
+```
 
-Technical Stack (Mandatory)
-HTML – Semantic structure.
+Open [http://localhost:5173](http://localhost:5173) in your browser.
 
-CSS – Styling, with Tailwind CSS as the primary utility framework.
+### Build for Production
 
-JavaScript – Logic and animations.
+```bash
+npm run build
+```
 
-GSAP – For both initial load animations and scroll‑driven animation (ScrollTrigger).
+Output is written to `dist/`. Preview the production build with:
 
-React.js – The project must be built using React.js with functional components and hooks.
+```bash
+npm run preview
+```
 
-Optional (Plus Points)
-Bootstrap – If you choose to use Bootstrap for layout help (in addition to Tailwind), it will be considered a plus, but not required.
+---
 
-Additional polish: subtle parallax effects, smooth scrolling of the whole page, or custom easing curves.
+## Animation Architecture
 
-Responsiveness that goes beyond basic stacking.
+### Intro Timeline (`gsap.timeline`)
+
+| Step | Target | Animation |
+|---|---|---|
+| 1 | `.letter` spans (16 total) | `opacity 0→1`, `y 55→0`, `skewX 6→0`, stagger `0.045s` |
+| 2 | 3 stat blocks | `opacity 0→1`, `y 28→0`, stagger `0.2s` |
+| 3 | Car wrapper | `opacity 0→1`, `y 18→0` |
+| 4 | Scroll hint | `opacity 0→1` |
+
+Total intro duration: ~**2.5 seconds**.
+
+### Scroll Animation (`ScrollTrigger`)
+
+- Trigger: `top top` → `+=100%` (100vh of scroll travel)
+- Car sweeps from `xPercent: -108` to `xPercent: 8` (left edge → right edge)
+- `scrub: 1.5` — smooth 1.5s lag behind scroll position
+- `pin: true` — hero section is pinned for the full scroll duration
+- `anticipatePin: 1` — prevents layout jump on fast scroll
+
+### Performance Notes
+
+- Only `transform` properties are animated (no `left`, `top`, `width`)
+- `willChange: "transform"` applied to the car wrapper for GPU compositing
+- `gsap.context()` used for scoped cleanup on unmount
+- `ScrollTrigger.refresh()` called after mount to account for font/layout shifts
+
+---
+
+## Theme System
+
+Theme state lives in `src/context/ThemeContext.jsx` and defaults to **dark mode**.
+
+```jsx
+const { isDark, toggleTheme } = useTheme();
+```
+
+Every component derives its colours from `isDark` at render time — no CSS variables, no class toggling. Transitions are handled with inline `transition: 'color 0.4s ease'` / `'background 0.4s ease'` on individual elements.
+
+**`CarSVG`** receives `isDark` as a prop and switches between two full colour palettes:
+
+| Token | Dark | Light |
+|---|---|---|
+| Body gradient | `#ffffff` | `#1a1230` |
+| Wheel fill | `rgba(0,0,0,0.45)` | `rgba(18,12,48,0.88)` |
+| Spoke stroke | `rgba(255,255,255,0.45)` | `rgba(255,255,255,0.55)` |
+| Ground shadow | `rgba(255,255,255,0.04)` | `rgba(0,0,0,0.07)` |
+
+---
+
+## Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start Vite dev server with HMR |
+| `npm run build` | Production build to `dist/` |
+| `npm run preview` | Preview production build locally |
+| `npm run lint` | Run ESLint across all source files |
+
+---
+
+## License
+
+This project was created as a course assignment and is intended for educational purposes.
